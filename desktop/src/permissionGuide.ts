@@ -144,14 +144,14 @@ export async function openMacPrivacySettings(
   }
 }
 
-export type GuideLocale = 'zh-CN' | 'en-US' | 'ja-JP' | 'ko-KR';
+export type GuideLocale = 'zh-CN' | 'en-US' | 'ja-JP' | 'ko-KR' | 'vi-VN';
 
 // The renderer passes its UI locale. Keep the old defaults (missing -> Chinese,
 // any other text -> English copy) but never echo the raw value into the page.
 export function normalizeGuideLocale(raw: unknown): GuideLocale {
   if (typeof raw !== 'string' || !raw.trim()) return 'zh-CN';
   const base = raw.trim().toLowerCase().split(/[-_]/)[0];
-  return base === 'zh' ? 'zh-CN' : base === 'ja' ? 'ja-JP' : base === 'ko' ? 'ko-KR' : 'en-US';
+  return base === 'zh' ? 'zh-CN' : base === 'ja' ? 'ja-JP' : base === 'ko' ? 'ko-KR' : base === 'vi' ? 'vi-VN' : 'en-US';
 }
 
 const normalizePane = (pane: unknown): PermissionPane => (pane === 'screen' ? 'screen' : 'accessibility');
@@ -165,7 +165,26 @@ function buildGuideHtml(iconDataUrl: string, rawPane: PermissionPane, rawLocale?
   const initialPane = normalizePane(rawPane);
   const locale = normalizeGuideLocale(rawLocale);
   const isZh = locale === 'zh-CN';
-  const copy = permissionGuideStrings[isZh ? 'zh-CN' : 'en-US'];
+  const copy = locale === 'vi-VN' ? {
+    lang: 'vi',
+    title: 'Kéo biểu tượng để cấp quyền',
+    closeTitle: 'Đóng',
+    tabAx: 'Trợ năng',
+    tabSc: 'Ghi màn hình',
+    dragTitle: 'Kéo trực tiếp vào danh sách Cài đặt hệ thống',
+    arrow: 'Kéo biểu tượng →',
+    hintHtml: 'Thả vào danh sách <strong>Cài đặt hệ thống</strong> và bật lên.',
+    relaunch: 'Khởi động lại',
+    backToApp: 'Quay lại ứng dụng',
+    stBoth: 'Đã cấp quyền ✓ · Đang quay lại...',
+    stAxDone: 'Đã cấp quyền Trợ năng ✓',
+    stAxReturning: 'Đã cấp quyền Trợ năng ✓ · Đang quay lại...',
+    stScDone: 'Đã cấp quyền Ghi màn hình ✓',
+    stScReturning: 'Đã cấp quyền Ghi màn hình ✓ · Đang quay lại...',
+    stScWait: 'Bật lên, rồi nhấn Khởi động lại để áp dụng',
+    stDefault: 'Thả vào danh sách và bật lên — tự động quay lại',
+    stStaleHint: 'Không phát hiện được? Chọn mục cũ, nhấn “−”, rồi kéo lại',
+  } : permissionGuideStrings[isZh ? 'zh-CN' : 'en-US'];
   const html = `<!DOCTYPE html>
 <html lang="${copy.lang}">
 <head>

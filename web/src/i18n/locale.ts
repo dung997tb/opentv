@@ -1,4 +1,4 @@
-export const locales = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR'] as const;
+export const locales = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR', 'vi-VN'] as const;
 export type Locale = typeof locales[number];
 export type LanguagePreference = Locale | 'system';
 
@@ -21,6 +21,7 @@ export const languageNames: Record<Locale, string> = {
   'en-US': 'English',
   'ja-JP': '日本語',
   'ko-KR': '한국어',
+  'vi-VN': 'Tiếng Việt',
 };
 
 export const systemLanguageLabel: Record<Locale, string> = {
@@ -28,4 +29,5 @@ export const systemLanguageLabel: Record<Locale, string> = {
   'en-US': 'System',
   'ja-JP': 'システム設定',
   'ko-KR': '시스템 설정',
+  'vi-VN': 'Theo hệ thống',
 };

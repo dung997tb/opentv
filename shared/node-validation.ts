@@ -46,7 +46,7 @@ export type NormalizedAudioMode =
   | 'text-to-sfx'
   | 'text-to-music';
 
-export type NodeValidationLocale = 'zh-CN' | 'en-US' | 'ja-JP' | 'ko-KR';
+export type NodeValidationLocale = 'zh-CN' | 'en-US' | 'ja-JP' | 'ko-KR' | 'vi-VN';
 
 export type NodeValidationReasonCode =
   | 'text_missing_input'
@@ -124,134 +124,166 @@ const VALIDATION_MESSAGES: Record<
   text_missing_input: {
     zh: '文本节点缺少有效输入，请先填写正文/提示词、选择预设或连接有内容的上游节点。',
     en: 'Text node is missing valid input. Enter text/prompt, choose a preset, or connect an upstream node with content.',
+    'vi-VN': 'Nút văn bản thiếu dữ liệu đầu vào hợp lệ. Nhập văn bản/câu lệnh, chọn một mẫu có sẵn, hoặc kết nối một nút thượng nguồn có nội dung.',
   },
   script_missing_input: {
     zh: '剧本节点缺少有效输入，请先填写故事创意/提示词或连接有内容的上游节点。',
     en: 'Script node is missing valid input. Enter a story prompt or connect an upstream text node.',
+    'vi-VN': 'Nút kịch bản thiếu dữ liệu đầu vào hợp lệ. Nhập câu lệnh câu chuyện hoặc kết nối một nút văn bản thượng nguồn.',
   },
   director_missing_input: {
     zh: '导演节点缺少有效输入，请先填写剧情创意/提示词或连接有内容的上游节点。',
     en: 'Director node is missing valid input. Enter a story prompt or connect an upstream text node.',
+    'vi-VN': 'Nút đạo diễn thiếu dữ liệu đầu vào hợp lệ. Nhập câu lệnh câu chuyện hoặc kết nối một nút văn bản thượng nguồn.',
   },
   image_t2i_missing_prompt: {
     zh: '文生图模式缺少有效提示词，请输入画面描述或连接上游文本节点。',
     en: 'Text-to-image requires a prompt or an upstream text node.',
+    'vi-VN': 'Chế độ văn bản thành hình ảnh cần một câu lệnh hoặc một nút văn bản thượng nguồn.',
   },
   image_reference_model_conflict: {
     zh: '当前模型只支持文生图。请改用支持图生图的模型，或移除参考图。',
     en: 'This model only accepts text. Choose an image editing model or remove the reference image.',
+    'vi-VN': 'Mô hình này chỉ nhận văn bản. Chọn một mô hình chỉnh sửa hình ảnh hoặc gỡ ảnh tham chiếu.',
   },
   image_i2i_missing_source: {
     zh: '图生图需要连接上游图片节点或上传原图。',
     en: 'Image-to-image requires an upstream image node or an uploaded source image.',
+    'vi-VN': 'Chế độ hình ảnh thành hình ảnh cần một nút hình ảnh thượng nguồn hoặc một hình ảnh nguồn đã tải lên.',
   },
   image_upscale_missing_source: {
     zh: '图片高清放大需要连接上游图片节点或上传原图。',
     en: 'Image upscale requires an upstream image node or an uploaded source image.',
+    'vi-VN': 'Nâng cấp độ phân giải hình ảnh cần một nút hình ảnh thượng nguồn hoặc một hình ảnh nguồn đã tải lên.',
   },
   upscale_invalid_spec: {
     zh: '高清放大不支持当前规格，请重新选择放大倍率或输出分辨率。',
     en: 'Unsupported upscale setting. Select a supported scale or output resolution.',
+    'vi-VN': 'Cài đặt nâng cấp độ phân giải không được hỗ trợ. Chọn tỉ lệ nâng cấp hoặc độ phân giải đầu ra được hỗ trợ.',
   },
   video_t2v_missing_prompt: {
     zh: '文生视频模式缺少有效提示词，请输入画面描述或连接上游文本节点。',
     en: 'Text-to-video requires a prompt or an upstream text node.',
+    'vi-VN': 'Chế độ văn bản thành video cần một câu lệnh hoặc một nút văn bản thượng nguồn.',
   },
   video_i2v_missing_first_frame: {
     zh: '首帧生视频需要连接上游图片节点或上传首帧图片。',
     en: 'Image-to-video requires an upstream image node or an uploaded first-frame image.',
+    'vi-VN': 'Chế độ hình ảnh thành video cần một nút hình ảnh thượng nguồn hoặc một hình ảnh khung đầu đã tải lên.',
   },
   video_frame_reference_conflict: {
     zh: '图生视频不支持首帧或尾帧与参考图混用。请移除多余参考图、关闭角色一致性参考，或切换到多参考图模式（如 Magi-2 的全能参考）。',
     en: 'cannot mix first or last frames with reference images. Remove extra images, disable character references, or use reference-to-video (e.g. Magi-2).',
+    'vi-VN': 'không thể trộn khung đầu hoặc khung cuối với ảnh tham chiếu. Gỡ các hình ảnh thừa, tắt tham chiếu nhân vật, hoặc dùng chế độ tham chiếu thành video (ví dụ Magi-2).',
   },
   video_flf_mode_required: {
     zh: videoErrorCopy.firstLastModeRequired['zh-CN'],
     en: videoErrorCopy.firstLastModeRequired['en-US'],
+    'vi-VN': videoErrorCopy.firstLastModeRequired['vi-VN'],
   },
   video_flf_missing_frames: {
     zh: '首尾帧模式需要提供首帧和尾帧图片，请连接上游图片节点或上传首尾帧。',
     en: 'First-last-frame mode requires both first and last frame images.',
+    'vi-VN': 'Chế độ khung đầu–khung cuối cần cả hình ảnh khung đầu và khung cuối.',
   },
   video_flf_missing_first_frame: {
     zh: '首尾帧模式缺少首帧图片，请补充连接或上传首帧图片。',
     en: 'First-last-frame mode is missing the first frame image.',
+    'vi-VN': 'Chế độ khung đầu–khung cuối đang thiếu hình ảnh khung đầu.',
   },
   video_flf_missing_last_frame: {
     zh: '首尾帧模式缺少尾帧图片，请提供首帧和尾帧两张图片。',
     en: 'First-last-frame mode is missing the last frame image. Provide both first and last frames.',
+    'vi-VN': 'Chế độ khung đầu–khung cuối đang thiếu hình ảnh khung cuối. Cung cấp cả khung đầu và khung cuối.',
   },
-  video_ref_unsupported: { zh: videoErrorCopy.video_ref_unsupported['zh-CN'], en: videoErrorCopy.video_ref_unsupported['en-US'] },
-  video_ref_invalid: { zh: videoErrorCopy.video_ref_invalid['zh-CN'], en: videoErrorCopy.video_ref_invalid['en-US'] },
-  video_ref_role: { zh: videoErrorCopy.video_ref_role['zh-CN'], en: videoErrorCopy.video_ref_role['en-US'] },
+  video_ref_unsupported: { zh: videoErrorCopy.video_ref_unsupported['zh-CN'], en: videoErrorCopy.video_ref_unsupported['en-US'], 'vi-VN': videoErrorCopy.video_ref_unsupported['vi-VN'] },
+  video_ref_invalid: { zh: videoErrorCopy.video_ref_invalid['zh-CN'], en: videoErrorCopy.video_ref_invalid['en-US'], 'vi-VN': videoErrorCopy.video_ref_invalid['vi-VN'] },
+  video_ref_role: { zh: videoErrorCopy.video_ref_role['zh-CN'], en: videoErrorCopy.video_ref_role['en-US'], 'vi-VN': videoErrorCopy.video_ref_role['vi-VN'] },
   video_ref_missing_image: {
     zh: '全能参考视频模式需要连接上游图片节点或上传参考图。',
     en: 'Reference-to-video requires an upstream image node or an uploaded reference image.',
+    'vi-VN': 'Chế độ tham chiếu thành video cần một nút hình ảnh thượng nguồn hoặc một ảnh tham chiếu đã tải lên.',
   },
   video_extend_missing_video: {
     zh: '视频续写模式需要连接上游视频节点或上传源视频。',
     en: 'Video extend requires an upstream video node or an uploaded source video.',
+    'vi-VN': 'Chế độ nối dài video cần một nút video thượng nguồn hoặc một video nguồn đã tải lên.',
   },
   ...videoErrorCopy.upscale,
   video_upscale_missing_video: {
     zh: '视频超分模式需要连接上游视频节点或上传源视频。',
     en: 'Video upscale requires an upstream video node or an uploaded source video.',
+    'vi-VN': 'Chế độ nâng cấp độ phân giải video cần một nút video thượng nguồn hoặc một video nguồn đã tải lên.',
   },
   video_v2v_missing_video: {
     zh: '视频重绘模式需要连接上游视频节点或上传源视频。',
     en: 'Video-to-video requires an upstream video node or an uploaded source video.',
+    'vi-VN': 'Chế độ video thành video cần một nút video thượng nguồn hoặc một video nguồn đã tải lên.',
   },
   video_lipsync_missing_video_and_audio: {
     zh: 'Lip-Sync 模式需要上游同时连接视频片段与音频/配音节点。',
     en: 'Lip-Sync requires both a source video and an audio track.',
+    'vi-VN': 'Chế độ khớp khẩu hình cần cả một video nguồn và một rãnh âm thanh.',
   },
   video_lipsync_missing_video: {
     zh: 'Lip-Sync 模式缺少源视频，请连接上游视频节点或上传视频。',
     en: 'Lip-Sync is missing a source video.',
+    'vi-VN': 'Chế độ khớp khẩu hình đang thiếu một video nguồn.',
   },
   video_lipsync_missing_audio: {
     zh: 'Lip-Sync 模式缺少音频，请连接上游音频/配音节点或上传音频。',
     en: 'Lip-Sync is missing an audio track.',
+    'vi-VN': 'Chế độ khớp khẩu hình đang thiếu một rãnh âm thanh.',
   },
   video_lipsync_input_conflict: {
     zh: '唇形同步有多路输入。请断开多余连线或移除多余素材，只保留一个视频和一条配音。',
     en: 'Lip-Sync has multiple inputs. Disconnect extra sources or remove extra assets to keep one video and one audio track.',
+    'vi-VN': 'Chế độ khớp khẩu hình có nhiều dữ liệu đầu vào. Ngắt kết nối các nguồn thừa hoặc gỡ tài sản thừa để chỉ giữ một video và một rãnh âm thanh.',
   },
   video_lipsync_model_conflict: {
     zh: '当前模型与唇形同步模式不匹配。请选择支持唇形同步的模型，避免丢失配音。',
     en: 'The selected model conflicts with Lip-Sync mode. Choose a Lip-Sync model to keep the audio track.',
+    'vi-VN': 'Mô hình đã chọn xung đột với chế độ khớp khẩu hình. Chọn một mô hình khớp khẩu hình để giữ rãnh âm thanh.',
   },
   audio_tts_missing_text: {
     zh: '配音模式缺少有效台词，请输入台词/提示词或连接上游文本节点。',
     en: 'Text-to-speech requires dialogue text, a prompt, or an upstream text node.',
+    'vi-VN': 'Chế độ văn bản thành giọng nói cần văn bản thoại, một câu lệnh, hoặc một nút văn bản thượng nguồn.',
   },
   audio_sfx_missing_prompt: {
     zh: '音效生成模式缺少有效描述，请输入音效提示词或连接上游文本节点。',
     en: 'SFX mode requires a sound effect prompt or an upstream text node.',
+    'vi-VN': 'Chế độ hiệu ứng âm thanh cần một câu lệnh hiệu ứng âm thanh hoặc một nút văn bản thượng nguồn.',
   },
   audio_bgm_missing_prompt: {
     zh: '背景音乐模式缺少有效描述，请输入音乐提示词或连接上游文本节点。',
     en: 'Music/BGM mode requires a music prompt or an upstream text node.',
+    'vi-VN': 'Chế độ nhạc/nhạc nền cần một câu lệnh nhạc hoặc một nút văn bản thượng nguồn.',
   },
   editor_missing_media: {
     zh: '剪辑器节点缺少上游视频或图片片段。',
     en: 'Editor node requires at least one upstream video or image clip.',
+    'vi-VN': 'Nút trình dựng cần ít nhất một đoạn video hoặc hình ảnh thượng nguồn.',
   },
   media_input_cross_project: {
     zh: `这个工具只能使用当前项目的素材。请在 ${BRAND.displayName} 中将跨项目引用的素材复制到当前项目，改用副本后重试。`,
     en: `This tool cannot use media from another project. In ${BRAND.displayName}, copy the media into the current project, select the copy and try again.`,
+    'vi-VN': `Công cụ này không thể dùng phương tiện từ một dự án khác. Trong ${BRAND.displayName}, sao chép phương tiện vào dự án hiện tại, chọn bản sao rồi thử lại.`,
   },
   media_input_missing: {
     zh: '上游输入素材文件不存在或已被移走，请重新上传或替换有效素材后重试。',
     en: 'An upstream input media file is missing on disk. Re-upload or replace it before running.',
+    'vi-VN': 'Một tệp phương tiện đầu vào thượng nguồn bị thiếu trên đĩa. Tải lên lại hoặc thay thế trước khi chạy.',
   },
   media_input_empty: {
     zh: '上游输入素材为空文件（0 字节），请替换为有效素材后重试。',
     en: 'An upstream input media file is empty (0 bytes). Replace it with a valid file before running.',
+    'vi-VN': 'Một tệp phương tiện đầu vào thượng nguồn trống (0 byte). Thay bằng một tệp hợp lệ trước khi chạy.',
   },
   media_input_corrupt: {
     zh: '上游输入素材已损坏或无法解码，请替换为有效素材后重试。',
     en: 'An upstream input media file is corrupted or unreadable. Replace it with a valid file before running.',
+    'vi-VN': 'Một tệp phương tiện đầu vào thượng nguồn bị hỏng hoặc không đọc được. Thay bằng một tệp hợp lệ trước khi chạy.',
   },
 };
 
@@ -302,6 +334,21 @@ export function formatMediaInputDiagnostics(
   if (diagnostics.length === 1) {
     const diag = diagnostics[0];
     const label = diag.name?.trim() || mediaBaseName(diag.relativePath) || diag.relativePath;
+    if (locale === 'vi-VN') {
+      const kindVi = diag.kind === 'image' ? 'hình ảnh' : diag.kind === 'video' ? 'video' : 'âm thanh';
+      const fileWordVi = diag.kind === 'audio' ? 'tệp âm thanh' : kindVi;
+      switch (diag.reason) {
+        case 'empty':
+          return { code, message: `${kindVi} đầu vào "${label}" trống (0 byte). Thay bằng một ${fileWordVi} hợp lệ trước khi chạy.` };
+        case 'missing':
+          return { code, message: `${kindVi} đầu vào "${label}" bị thiếu trên đĩa. Tải lên lại hoặc thay bằng một ${fileWordVi} hợp lệ trước khi chạy.` };
+        case 'wrong_kind':
+          return { code, message: `${kindVi} đầu vào "${label}" không phải một ${fileWordVi} hợp lệ. Thay bằng một ${fileWordVi} hợp lệ trước khi chạy.` };
+        case 'corrupt':
+        case 'unreadable':
+          return { code, message: `${kindVi} đầu vào "${label}" bị hỏng hoặc không giải mã được. Thay bằng một ${fileWordVi} hợp lệ trước khi chạy.` };
+      }
+    }
     if (locale !== 'zh-CN') {
       const kindEn = kindLabelEn[diag.kind];
       const fileWord = diag.kind === 'audio' ? 'audio file' : kindEn;
@@ -360,6 +407,18 @@ export function formatMediaInputDiagnostics(
 
   const parts = diagnostics.map((diag) => {
     const label = diag.name?.trim() || mediaBaseName(diag.relativePath) || diag.relativePath;
+    if (locale === 'vi-VN') {
+      const kindVi = diag.kind === 'image' ? 'hình ảnh' : diag.kind === 'video' ? 'video' : 'âm thanh';
+      const reasonText =
+        diag.reason === 'empty'
+          ? 'trống 0 byte'
+          : diag.reason === 'missing'
+            ? 'bị thiếu'
+            : diag.reason === 'wrong_kind'
+              ? `không phải ${kindVi} hợp lệ`
+              : 'bị hỏng/không giải mã được';
+      return `${kindVi} "${label}" (${reasonText})`;
+    }
     if (locale !== 'zh-CN') {
       const reasonText =
         diag.reason === 'empty'
@@ -385,9 +444,11 @@ export function formatMediaInputDiagnostics(
   return {
     code,
     message:
-      locale !== 'zh-CN'
-        ? `Invalid input media — replace before running: ${parts.join(', ')}.`
-        : `以下输入素材无效，请先替换后再运行：${parts.join('、')}。`,
+      locale === 'vi-VN'
+        ? `Phương tiện đầu vào không hợp lệ — thay thế trước khi chạy: ${parts.join(', ')}.`
+        : locale !== 'zh-CN'
+          ? `Invalid input media — replace before running: ${parts.join(', ')}.`
+          : `以下输入素材无效，请先替换后再运行：${parts.join('、')}。`,
   };
 }
 
@@ -1432,9 +1493,11 @@ export function formatWorkflowValidationIssue(
   return {
     ...issue,
     message:
-      locale !== 'zh-CN'
-        ? `Node "${label}": ${issue.message}`
-        : `节点「${label}」：${issue.message}`,
+      locale === 'vi-VN'
+        ? `Nút "${label}": ${issue.message}`
+        : locale !== 'zh-CN'
+          ? `Node "${label}": ${issue.message}`
+          : `节点「${label}」：${issue.message}`,
   };
 }
 

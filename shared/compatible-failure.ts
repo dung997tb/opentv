@@ -14,6 +14,17 @@ export type CompatibleFailure =
 export const compatibleFailureCopy = {
   'en-US': { ...editCopy['en-US'], ...copy['en-US'] },
   'zh-CN': { ...editCopy['zh-CN'], ...copy['zh-CN'] },
+  'vi-VN': {
+    ...editCopy['vi-VN'],
+    missing_source: 'Tải lên hoặc kết nối một hình ảnh nguồn.',
+    disabled: '{name} hoặc mô hình đã chọn đang bị tắt. Kiểm tra Cài đặt.',
+    missing_key: 'Cấu hình khóa API {name} trong Cài đặt.',
+    stale_catalog: 'Danh mục mô hình đã cũ hoặc không khả dụng. Làm mới rồi thử lại.',
+    unsupported_spec: 'Mô hình này không hỗ trợ tỉ lệ khung hình hoặc độ phân giải đã chọn.',
+    unsupported_scale: 'Mô hình này không hỗ trợ nâng cấp {scale}×.',
+    image_limit: 'Mô hình này hỗ trợ tối đa {limit} hình ảnh đầu vào.',
+    single_image: 'Mô hình này hỗ trợ tối đa 1 hình ảnh đầu vào.',
+  },
 };
 
 export function compatibleFailureMessage(failure: CompatibleFailure, messages: typeof compatibleFailureCopy['en-US'], name = '') {
