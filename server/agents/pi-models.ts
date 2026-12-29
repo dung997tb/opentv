@@ -83,9 +83,17 @@ async function compatibleSources(providers: ProviderService): Promise<AgentModel
         providerId: p.id,
         async listModels(signal?: AbortSignal) {
           const rows = await providers.listModels({ providerId: p.id, modality: 'text', signal });
-          const models = rows.filter(row => row.available !== false).map((row) => modelInfo({
-            id: row.id, name: row.displayName, default: row.id === p.defaultTextModel,
-          }));
+          const models = rows.filter(row => row.available !== false).map((row): AgentModelInfo => {
+            const caps = row.compatible?.declared;
+            return {
+              ...modelInfo({
+                id: row.id, name: row.displayName, default: row.id === p.defaultTextModel,
+                context_length: caps?.contextWindow, max_completion_tokens: caps?.maxTokens,
+                supports_reasoning: caps?.supportsReasoning,
+              }),
+              maxTokensField: caps?.maxTokensField,
+            };
+          });
           if (p.defaultTextModel && !rows.some(row => row.id === p.defaultTextModel)) {
             models.unshift(modelInfo({ id: p.defaultTextModel, default: true }));
           }
