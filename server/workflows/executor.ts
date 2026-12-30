@@ -44,6 +44,7 @@ import { canonicalizeVideoMode } from '../../shared/model-capabilities.ts';
 import { getAllSelectedPresetIds, hasDelimitedPresetSnippet } from '../../shared/node-presets.ts';
 import { computeEstimatedCostUsd } from '../../shared/model-presets.ts';
 import { applyImageScenarioToPrompt } from '../../shared/image-scenarios.ts';
+import { consistencyCharacterAmbiguityIssue, entitiesForId } from '../../shared/entity-references.ts';
 import {
   applyNodeOverrides,
   audioGenerationPrompt,
@@ -1053,13 +1054,12 @@ export class WorkflowExecutor {
       promptSnippets.push(materialById.get(lock.paletteId)!.promptSnippet);
     }
 
-    const entitiesById = new Map((project.entities ?? []).map(e => [e.id, e]));
     const canvasNodesById = new Map(canvas.nodes.map((n) => [n.id, n]));
 
     const framesOnly = node.type === 'video' && resolveCanvasVideoMode(canvas, node, true) === 'first-last-frame';
     for (const charId of lock.characterIds ?? []) {
-      const entity = entitiesById.get(charId);
-      if (entity) {
+      const matches = entitiesForId(project.entities, charId, canvas.id, node.id);
+      for (const { entity } of matches) {
         if (entity.visualPrompt?.trim()) promptSnippets.push(`${entity.name}: ${entity.visualPrompt.trim()}`);
         if (framesOnly) continue;
         const ref = entity.refAssetPath;
@@ -1077,12 +1077,10 @@ export class WorkflowExecutor {
             if (out.kind === 'image') await pushAssetPath(out.relativePath, out.name, out.sourceProjectId);
           }
         }
-        continue;
       }
-
-      const mat = materialById.get(charId);
-      if (mat?.promptSnippet) {
-        promptSnippets.push(mat.promptSnippet);
+      if (matches.length === 0) {
+        const mat = materialById.get(charId);
+        if (mat?.promptSnippet) promptSnippets.push(mat.promptSnippet);
       }
     }
 
@@ -1664,6 +1662,8 @@ export class WorkflowExecutor {
   ) {
     const conflict = lipsyncInputConflict(canvas, effectiveNode, 'zh-CN', plannedUpstreamNodeIds);
     if (conflict) throw new NodeValidationError(conflict.message, conflict.code);
+    const ambiguousCharacter = consistencyCharacterAmbiguityIssue(canvas, effectiveNode, project.entities, 'zh-CN');
+    if (ambiguousCharacter) throw new NodeValidationError(ambiguousCharacter.message, ambiguousCharacter.code);
     const implicit = effectiveNode.type === 'video' && !effectiveNode.data.mode?.trim()
       ? await this.providers.implicitVideoModel?.(effectiveNode, canvas, plannedUpstreamNodeIds) : undefined;
     const upstream = await this.collectUpstreamInputs(project, canvas, effectiveNode, plannedUpstreamNodeIds,
