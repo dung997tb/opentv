@@ -7,13 +7,6 @@ const workflow = /^\d+ 个节点失败，跳过 \d+ 个依赖节点。请重试 
 const providerDetail = /^(?:OpenDesign|WaveSpeed|AtlasCloud|fal\.ai|OpenAI|Gemini|Anthropic|Compatible)\b[:：\s]/i;
 const errorDetail = /^[\w.-]+[:：]|\b(?:HTTP\s*\d{3}|error|failed|failure|rejected|denied|timeout|payment required)\b|insufficient[_\s]|失败[:：]|错误[:：]/i;
 
-// The shared error JSON has no vi-VN copy yet; serve Vietnamese for the ComfyUI
-// operation messages owned here and fall back to English instead of undefined.
-const comfyVi: Record<string, string> = {
-  history: 'ComfyUI trên máy từ chối truy vấn trạng thái tác vụ. Tác vụ có thể đã được gửi; hãy kiểm tra hàng đợi ComfyUI trước.',
-  upload: 'Tải tư liệu tham chiếu lên thất bại. Kiểm tra mạng hoặc định dạng tệp rồi thử lại.',
-};
-
 function copyFor(copy: Record<string, string>, locale: Locale): string {
   return copy[locale] ?? copy['en-US'];
 }
@@ -36,8 +29,8 @@ export function comfyOperationMessage(message: string, locale: Locale) {
 }
 
 function directOperation(raw: string, locale: Locale) {
-  if (/^Local ComfyUI\/FreeVideo \/history failed \(HTTP 40[13]\)$/.test(raw)) return locale === 'vi-VN' ? comfyVi.history : comfyErrors.history[locale];
-  if (/^ComfyUI \/upload\/image failed \(HTTP [45]\d\d\)(?::|$)/.test(raw)) return locale === 'vi-VN' ? comfyVi.upload : comfyErrors.upload[locale];
+  if (/^Local ComfyUI\/FreeVideo \/history failed \(HTTP 40[13]\)$/.test(raw)) return comfyErrors.history[locale];
+  if (/^ComfyUI \/upload\/image failed \(HTTP [45]\d\d\)(?::|$)/.test(raw)) return comfyErrors.upload[locale];
 }
 
 // Saved jobs and canvas nodes retain only the server message.
@@ -45,8 +38,8 @@ export function localMediaMessage(message: string | undefined, locale: Locale) {
   if (!message) return;
   const operation = comfyOperationMessage(message, locale);
   if (operation) return operation;
-  for (const [key, copy] of Object.entries(comfyErrors)) {
-    if (Object.values(copy).includes(message)) return locale === 'vi-VN' ? comfyVi[key] : copy[locale];
+  for (const copy of Object.values(comfyErrors)) {
+    if (Object.values(copy).includes(message)) return copy[locale];
   }
   for (const copy of [...Object.values(errors), ...Object.values(videoErrors)]) {
     if (Object.values(copy).includes(message)) return copyFor(copy, locale);

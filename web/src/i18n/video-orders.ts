@@ -140,8 +140,8 @@ export const queueCopy: Record<Locale, typeof queueTranslations['zh-CN']> = {
   'ko-KR': queueTranslations['en-US'],
 };
 
-export function getQueueCopy(isZh: boolean) {
-  return queueCopy[isZh ? 'zh-CN' : 'en-US'];
+export function getQueueCopy(locale: Locale | boolean) {
+  return queueCopy[locale === true ? 'zh-CN' : locale === false ? 'en-US' : locale];
 }
 
 const translations = {

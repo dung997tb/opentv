@@ -1,4 +1,7 @@
 {
+  "outputLimit": "Mô hình đã đạt giới hạn token đầu ra trước khi trả lời. Lượt này chưa hoàn thành.",
+  "outputTokens": "Đã dùng {count} token đầu ra.",
+  "reasoningTokens": "Mô hình đã dùng {count} token suy luận.",
   "noAnswer": "Chưa nhận được bản tóm tắt cuối. Kiểm tra tiến độ hiện tại trước khi cho rằng đã hoàn thành.",
   "limit": "Đã dừng sau {rounds} vòng công cụ. Kiểm tra tiến độ hiện tại để xác nhận hoàn thành.",
   "created": "Đã tạo {nodes} nút và {edges} kết nối trên bảng vẽ vô hạn.",

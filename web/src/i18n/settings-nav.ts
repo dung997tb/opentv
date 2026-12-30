@@ -1,4 +1,5 @@
 import { BRAND, DISPLAY_NAMES } from '../../../shared/brand.ts';
+import type { Locale } from './locale.ts';
 export type SettingsNavLocale = 'zh-CN' | 'en-US' | 'vi-VN';
 
 const localH3Keywords = 'local minimax h3 video freevideo comfyui sglang h3c gpu 本地视频 H3 本地 视频 免费 tela serve tela :8765';
@@ -146,6 +147,18 @@ export const settingsNav = {
     },
   },
 } as const;
+
+const settingsNavLocaleByLocale: Record<Locale, SettingsNavLocale> = {
+  'zh-CN': 'zh-CN',
+  'en-US': 'en-US',
+  'ja-JP': 'en-US',
+  'ko-KR': 'en-US',
+  'vi-VN': 'vi-VN',
+};
+
+export function settingsNavLocale(locale: Locale): SettingsNavLocale {
+  return settingsNavLocaleByLocale[locale];
+}
 
 // Windows uses a custom title bar without a visible native Help menu.
 export function settingsNavFor(locale: SettingsNavLocale, windowsUpdates: boolean) {

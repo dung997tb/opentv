@@ -15,7 +15,7 @@ export const englishIssues: Record<ValidationIssueCode, string> = {
   invalid_interaction: 'Check the interaction settings and choice positions.',
 };
 
-const vietnameseIssues: Record<ValidationIssueCode, string> = {
+export const vietnameseIssues: Record<ValidationIssueCode, string> = {
   missing_entry: 'Hãy chọn cảnh mở đầu.',
   dangling_target: 'Hãy nối tuyến này tới một cảnh có sẵn.',
   dead_end: 'Hãy thêm lối ra hoặc đánh dấu cảnh này là kết thúc.',

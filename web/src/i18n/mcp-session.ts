@@ -1,4 +1,5 @@
 import { BRAND } from '../../../shared/brand.ts';
+import type { Locale } from './locale.ts';
 
 export const mcpZh = {
   mcpEndpoint: 'HTTP Streamable MCP 地址',
@@ -73,3 +74,12 @@ export const mcpAssetToolsVi = {
     keywords: 'phương tiện kiểm tra thông tin độ phân giải thời lượng ffprobe',
   },
 };
+
+const mcpAssetToolsByLocale: Partial<Record<Locale, Record<string, { summary: string; keywords: string }>>> = {
+  'zh-CN': mcpAssetToolsZh,
+  'vi-VN': mcpAssetToolsVi,
+};
+
+export function mcpAssetToolsFor(locale: Locale) {
+  return mcpAssetToolsByLocale[locale];
+}

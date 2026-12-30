@@ -32,11 +32,11 @@ export const vi = {
   upscale: { resume: 'Kiểm tra tác vụ Runway hiện có và lấy kết quả. Không gửi thêm ảnh mới.', replace: 'Gửi lại ảnh gốc thành tác vụ mới. Runway có thể tính phí lần nữa.', retry: 'Tôi đã kiểm tra trên Runway. Lần gửi trước chưa được xác nhận. Gửi lại ngay cả khi có thể bị tính phí hai lần.', reused: 'Đã dùng lại toàn bộ kết quả', limits: 'Runway nhận một ảnh tối đa 5 MiB sau khi mã hóa, mỗi cạnh 300–8000 px. Hãy nén ảnh hoặc chọn tỉ lệ để đầu ra dưới 25,3 MP.', confirm: 'Kiểm tra ảnh và nơi nhận trước khi gửi. Runway có thể tính phí cho tác vụ này.', image: '1 ảnh gốc', output: 'Đầu ra dự kiến', setup: 'Bật Runway bằng khóa API riêng trong Cài đặt để nâng độ phân giải ảnh.' },
   compatibleFailure: compatibleFailureCopy['vi-VN'],
   lipSync: {
-    service: 'Dịch vụ khớp khẩu hình',
+    service: 'Dịch vụ khớp khẩu hình (Lip-Sync)',
     storage: 'Sync sẽ lưu 1 video (gồm cả âm thanh gốc) và 1 bản ghi giọng nói vào thư viện tài nguyên của tổ chức của bạn.',
     trim: 'Nếu thời lượng khác nhau, đoạn dài hơn sẽ bị cắt cho khớp đoạn ngắn hơn.',
-    confirm: 'Dịch vụ có thể tính phí cho tác vụ này. Gửi cả hai file để khớp khẩu hình?',
-    unavailable: 'Hãy chọn dịch vụ và mô hình khớp khẩu hình đã cấu hình, chấp nhận đầu vào video và giọng nói.',
+    confirm: 'Dịch vụ có thể tính phí cho tác vụ này. Gửi cả hai file để khớp khẩu hình (Lip-Sync)?',
+    unavailable: 'Hãy chọn dịch vụ và mô hình khớp khẩu hình (Lip-Sync) đã cấu hình, chấp nhận đầu vào video và giọng nói.',
   },
   imageExpand: {
     action: 'Mở rộng bằng AI',
@@ -116,7 +116,7 @@ export const vi = {
     reviewUrl: 'Lưu sẽ giữ các ghi đè mô hình của bạn. Hãy rà soát lại cho đường dẫn hoặc cổng mới.',
     syncHint: 'Để truy cập trực tiếp Sync, hãy thêm nhà cung cấp riêng với https://api.sync.so/v2 và khóa API riêng. Nhập mô hình như sync-3.',
     protocols: {
-      'sync-lipsync': 'Khớp khẩu hình với Sync',
+      'sync-lipsync': 'Khớp khẩu hình (Lip-Sync) với Sync',
       'chat-completions': 'Trò chuyện văn bản', images: 'Tạo ảnh',
       'openai-images-edit': 'Chỉnh sửa ảnh (tải lên dạng biểu mẫu)', 'openai-images-edit-json': 'Chỉnh sửa ảnh (JSON)',
       'runway-video-upscale': 'Nâng video lên độ phân giải đích', 'openrouter-video-upscale': 'Nâng độ phân giải video theo hệ số',
