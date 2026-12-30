@@ -260,6 +260,7 @@ const VALIDATION_MESSAGES: Record<
   consistency_character_ambiguous: {
     zh: characterAmbiguityCopy.zh.base,
     en: characterAmbiguityCopy.en.base,
+    'vi-VN': characterAmbiguityCopy.vi.base,
   },
 };
 
