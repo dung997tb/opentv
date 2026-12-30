@@ -415,6 +415,8 @@ export const vi = {
     characterLockProject: 'Áp dụng cho mọi cảnh trên mọi bảng vẽ',
     characterLockConfirm: (name: string, id: string) => `Dùng ${name} cho mọi cảnh đang khóa tới “${id}” trên mọi bảng vẽ trong dự án này? Các nhân vật khác trùng ID này sẽ giữ tài nguyên của họ dưới ID mới. Cách này bỏ qua việc chọn từng cảnh.`,
     characterLockUse: (name: string) => `Dùng ${name}`,
+    characterLockCandidateVoice: (name: string, voice: string) => `${name} (giọng: ${voice})`,
+    characterLockCandidateNoVoice: (name: string) => `${name} (không có giọng)`,
     characterLockUpdated: 'Đã xử lý khóa nhân vật.',
     nodeList: 'Nút',
     materialSquare: 'Tài liệu',
