@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { nativeStrings } from '../desktop/src/i18n.ts';
 import { storageText } from '../shared/storage.ts';
-import { languageNames, systemLanguageLabel, locales, systemLocale } from '../web/src/i18n/locale.ts';
+import { locales, systemLocale } from '../web/src/i18n/locale.ts';
+import { languageNames, systemLanguageLabel } from '../web/src/i18n/language-names.ts';
 import { createTestViteModuleLoader } from './helpers/vite-loader.ts';
 
 function messageKeys(dictionary: object, prefix = ''): string[] {

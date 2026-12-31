@@ -14,6 +14,8 @@ import { viStageActors, viStageRecording } from './stage3d.ts';
 import { openskydiveVi, voiceCompanionVi, voiceLauncherVi } from './openskydive.ts';
 import { BRAND } from '../../../shared/brand.ts';
 export const vi = {
+  agentNoLongerSelectable: 'Agent này không còn chọn lại được',
+  cannotSetDefaultAgent: 'Không thể đặt làm Agent mặc định',
   canvasGroup: {
     selection: (count: number) => `Đã chọn ${count} nút`, duplicate: 'Nhân bản', runSelected: 'Chạy các nút đã chọn',
     search: 'Tìm nhóm, nút, prompt hoặc mô hình…',
@@ -38,6 +40,9 @@ export const vi = {
     confirm: 'Dịch vụ có thể tính phí cho tác vụ này. Gửi cả hai file để khớp khẩu hình (Lip-Sync)?',
     unavailable: 'Hãy chọn dịch vụ và mô hình khớp khẩu hình (Lip-Sync) đã cấu hình, chấp nhận đầu vào video và giọng nói.',
   },
+  falReferencePlan: (first: string | undefined, omitted: string) => first
+    ? `Yêu cầu Fal này chỉ cho phép một ảnh tham chiếu. Chúng tôi dự định gửi ảnh đầu tiên (${first}) và bỏ ảnh nhân vật của ${omitted}.`
+    : `Chúng tôi dự định chỉ gửi văn bản tới Fal, không kèm ảnh nhân vật của ${omitted}.`,
   imageExpand: {
     action: 'Mở rộng bằng AI',
     hint: 'Kéo một cạnh hoặc một góc, hoặc chọn tỉ lệ. Ảnh hiện có giữ nguyên; AI vẽ phần xung quanh.',

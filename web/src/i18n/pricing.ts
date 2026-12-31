@@ -228,7 +228,8 @@ export function pricingText(locale: Locale): typeof copy['en-US'] {
   return copy[locale];
 }
 
-export { pricingUnavailable, workspaceUnavailable } from './pricingErrors';
+export { pricingUnavailable } from './pricing-unavailable';
+export { workspaceUnavailable } from './pricingErrors';
 
 const specs: Record<string, string[]> = {
   'text reasoning': ['文本推理','テキスト推論','텍스트 추론','suy luận văn bản'],
