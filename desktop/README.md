@@ -356,13 +356,13 @@ only after the user chooses a destination, keeping the startup limit unchanged.
 
 | Uncompressed JavaScript or CSS | Baseline bytes | Limit |
 | --- | ---: | ---: |
-| Scripts and module preloads in index.html | 1,143,767 | 1,260,000 |
+| Scripts and module preloads in index.html | 1,143,989 | 1,260,000 |
 | Stylesheets in index.html | 235,456 | 255,000 |
-| Main process startup modules | 215,941 | 236,000 |
-| All main process modules | 497,663 | 510,000 |
-| Sidecar entry | 1,066,604 | 1,270,000 |
-| Sidecar entry and transitive static imports | 3,601,816 | 3,950,000 |
-| All shared and lazy sidecar chunks | 15,454,707 | 17,000,000 |
+| Main process startup modules | 216,356 | 236,000 |
+| All main process modules | 498,078 | 510,000 |
+| Sidecar entry | 1,066,826 | 1,270,000 |
+| Sidecar entry and transitive static imports | 3,606,631 | 3,950,000 |
+| All shared and lazy sidecar chunks | 15,463,414 | 17,000,000 |
 
 The PR probe measures fork through IPC readiness with an isolated profile.
 Each platform's packaging hook measures process entry through listen inside
