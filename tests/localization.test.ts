@@ -41,6 +41,18 @@ test('the renderer falls back to English for unsupported device languages', t =>
   assert.equal(systemLocale(), 'en-US');
 });
 
+test('language detection matches the full primary subtag', t => {
+  t.mock.getter(navigator, 'languages', () => ['kok-IN', 'en-US']);
+  t.mock.getter(navigator, 'language', () => 'kok-IN');
+  assert.equal(systemLocale(), 'en-US');
+  t.mock.getter(navigator, 'languages', () => ['vi-VN']);
+  t.mock.getter(navigator, 'language', () => 'vi-VN');
+  assert.equal(systemLocale(), 'vi-VN');
+  t.mock.getter(navigator, 'languages', () => ['ko-KR']);
+  t.mock.getter(navigator, 'language', () => 'ko-KR');
+  assert.equal(systemLocale(), 'ko-KR');
+});
+
 test('all web locales resolve every translation key and retain localized navigation', async t => {
   const server = await createTestViteModuleLoader(t);
   const { getTranslations, zh, navigationOverrides } = await server.ssrLoadModule('/src/i18n/index.ts');
