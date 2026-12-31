@@ -361,8 +361,8 @@ only after the user chooses a destination, keeping the startup limit unchanged.
 | Main process startup modules | 216,356 | 236,000 |
 | All main process modules | 498,078 | 510,000 |
 | Sidecar entry | 1,066,826 | 1,270,000 |
-| Sidecar entry and transitive static imports | 3,606,631 | 3,950,000 |
-| All shared and lazy sidecar chunks | 15,463,414 | 17,000,000 |
+| Sidecar entry and transitive static imports | 3,609,657 | 3,950,000 |
+| All shared and lazy sidecar chunks | 15,294,226 | 15,450,000 |
 
 The PR probe measures fork through IPC readiness with an isolated profile.
 Each platform's packaging hook measures process entry through listen inside

@@ -2,7 +2,7 @@
 // measurements and how to review a deliberate baseline change.
 const limits = {
   entryJs: 1_260_000, entryCss: 255_000, mainStartup: 236_000, mainJs: 510_000,
-  serverEntry: 1_270_000, serverStartup: 3_950_000, serverChunks: 17_000_000,
+  serverEntry: 1_270_000, serverStartup: 3_950_000, serverChunks: 15_450_000,
   // Preserve the previous application budget plus one pinned resolver per target, including notices.
   // NSIS also includes the growth from Electron 43 to 45.
   dmg: 236_000_000, zip: 230_000_000, nsis: 212_000_000, appImage: 243_000_000, asar: 1_850_000,
