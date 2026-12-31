@@ -51,6 +51,12 @@ test('language detection matches the full primary subtag', t => {
   t.mock.getter(navigator, 'languages', () => ['ko-KR']);
   t.mock.getter(navigator, 'language', () => 'ko-KR');
   assert.equal(systemLocale(), 'ko-KR');
+  t.mock.getter(navigator, 'languages', () => ['zh_CN']);
+  t.mock.getter(navigator, 'language', () => 'zh_CN');
+  assert.equal(systemLocale(), 'zh-CN');
+  t.mock.getter(navigator, 'languages', () => ['vi_VN']);
+  t.mock.getter(navigator, 'language', () => 'vi_VN');
+  assert.equal(systemLocale(), 'vi-VN');
 });
 
 test('all web locales resolve every translation key and retain localized navigation', async t => {
