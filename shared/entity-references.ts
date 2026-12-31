@@ -120,9 +120,12 @@ export interface CharacterLockRepair {
   nodeId: string;
   characterId: string;
   selected: string;
+  selectedEntityId?: string;
   selectedVoiceId?: string;
   candidates: string[];
+  /** Voices in saved cast order, before the picker sorts its labels. */
   candidateVoices?: string[];
+  castIds?: string[];
   scope: 'shot' | 'project';
 }
 
@@ -138,12 +141,18 @@ export function lockCandidateVoice(entity: Pick<StoryEntity, 'voiceId'>): string
 
 export function selectLockRepairCandidate(
   matches: readonly EntityReferenceMatch[],
-  repair: Pick<CharacterLockRepair, 'selected' | 'selectedVoiceId' | 'candidates' | 'candidateVoices'>,
+  repair: CharacterLockRepair,
+  entities: readonly StoryEntity[],
 ): EntityReferenceMatch | null {
   const keys = matches.map(({ entity }) => lockCandidateKey(entity)).sort();
   if (JSON.stringify(keys) !== JSON.stringify(repair.candidates)) return null;
 
   const visualChoices = matches.filter(({ entity }) => lockCandidateKey(entity) === repair.selected);
+  // Once a shot has allocated distinct IDs, a voice can move between characters.
+  if (repair.selectedEntityId !== undefined) {
+    const byId = visualChoices.filter(({ entity }) => entity.id === repair.selectedEntityId);
+    return byId.length === 1 ? byId[0] : null;
+  }
   if (visualChoices.length === 1) return visualChoices[0];
   if (visualChoices.length < 2 || typeof repair.selectedVoiceId !== 'string') return null;
 
@@ -151,28 +160,34 @@ export function selectLockRepairCandidate(
   if (!Array.isArray(repair.candidateVoices) || !repair.candidateVoices.every(voice => typeof voice === 'string')) {
     return null;
   }
-  const expectedVoices = repair.candidateVoices.map(voice => voice.trim()).sort();
+  const expectedVoices = repair.candidateVoices.map(voice => voice.trim());
   if (expectedVoices.length !== visualChoices.length) return null;
   if (expectedVoices.filter(voice => voice === selectedVoice).length !== 1) return null;
 
+  // Moving an unrelated character while swapping duplicate voices can produce the
+  // same ID sequence as reversing the whole cast, so require exact saved cast order.
+  const ids = repair.castIds;
+  if (!Array.isArray(ids) || ids.length !== entities.length || ids.some((id, i) => id !== entities[i].id)) {
+    return null;
+  }
+  visualChoices.sort((a, b) => a.index - b.index);
+  const selectedPos = expectedVoices.indexOf(selectedVoice);
+
   const exactVoiceChoices = visualChoices.filter(({ entity }) => lockCandidateVoice(entity) === selectedVoice);
-  if (exactVoiceChoices.length === 1) return exactVoiceChoices[0];
+  if (exactVoiceChoices.length === 1) {
+    return visualChoices[selectedPos] === exactVoiceChoices[0] ? exactVoiceChoices[0] : null;
+  }
   if (exactVoiceChoices.length > 1) return null;
 
   // The selected candidate's voice changed concurrently. Match only when every
-  // other candidate in this visual group still has its expected voice.
-  const remaining = [...visualChoices];
-  let skippedSelected = false;
-  for (const expectedVoice of expectedVoices) {
-    if (!skippedSelected && expectedVoice === selectedVoice) {
-      skippedSelected = true;
-      continue;
-    }
-    const idx = remaining.findIndex(({ entity }) => lockCandidateVoice(entity) === expectedVoice);
-    if (idx === -1) return null;
-    remaining.splice(idx, 1);
+  // other candidate at its original position still has its expected voice.
+  for (let i = 0; i < expectedVoices.length; i++) {
+    if (i === selectedPos) continue;
+    if (lockCandidateVoice(visualChoices[i].entity) !== expectedVoices[i]) return null;
   }
-  return remaining.length === 1 ? remaining[0] : null;
+  const chosen = visualChoices[selectedPos];
+  if (expectedVoices.includes(lockCandidateVoice(chosen.entity))) return null;
+  return chosen;
 }
 
 function defaultEntityId() {
